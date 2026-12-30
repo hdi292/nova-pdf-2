@@ -1,0 +1,6 @@
+{
+  "name": "Nova PDF",
+  "description": "منصة Nova PDF — 55 أداة مجانية لتحرير وتحويل وتنظيم وحماية ملفات PDF مباشرة داخل متصفحك بدون رفع الملفات لأي خادم.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

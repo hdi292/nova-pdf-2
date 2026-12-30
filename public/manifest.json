@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "Nova PDF",
+  "short_name": "Nova PDF",
+  "description": "منصة Nova PDF العربية — 55 أداة مجانية لتحرير وضغط وحماية ملفات PDF داخل متصفحك",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d9488",
+  "theme_color": "#0d9488",
+  "lang": "ar",
+  "dir": "rtl",
+  "orientation": "portrait",
+  "categories": ["productivity", "utilities", "education"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "دمج PDF",
+      "short_name": "دمج",
+      "description": "دمج عدة ملفات PDF في ملف واحد",
+      "url": "/merge-pdf",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ضغط PDF",
+      "short_name": "ضغط",
+      "description": "تقليل حجم ملف PDF بسرعة",
+      "url": "/compress-pdf",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "مسح بالكاميرا",
+      "short_name": "مسح",
+      "description": "تصوير المستندات وتحويلها إلى PDF",
+      "url": "/scan-to-pdf",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Word إلى PDF",
+      "short_name": "Word",
+      "description": "تحويل مستندات Word إلى PDF",
+      "url": "/word-to-pdf",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

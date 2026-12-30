@@ -1,0 +1,14 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /login
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /login
+
+Sitemap: /sitemap.xml
