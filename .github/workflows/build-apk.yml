@@ -32,14 +32,66 @@ jobs:
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
 
-      - name: Init Capacitor
-        run: npx cap init "Nova PDF" "com.novapdf.app" --web-dir=dist
+      - name: Create Capacitor config
+        run: |
+          cat > capacitor.config.json << 'EOF'
+          {
+            "appId": "com.novapdf.app",
+            "appName": "Nova PDF",
+            "webDir": "dist",
+            "server": {
+              "androidScheme": "https",
+              "allowNavigation": ["nova-pdf-app.netlify.app", "*.google.com", "*.googleapis.com"]
+            },
+            "android": {
+              "allowMixedContent": false,
+              "captureInput": true,
+              "webContentsDebuggingEnabled": false
+            }
+          }
+          EOF
 
       - name: Add Android platform
         run: npx cap add android
 
       - name: Copy google-services.json
         run: cp google-services.json android/app/google-services.json
+
+      - name: Add Android permissions
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i '/<uses-permission android:name="android.permission.INTERNET"/a\
+            <uses-permission android:name="android.permission.CAMERA" />\
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />\
+            <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />' $MANIFEST
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/' $MANIFEST
+
+      - name: Patch MainActivity
+        run: |
+          MAIN=android/app/src/main/java/com/novapdf/app/MainActivity.java
+          cat > $MAIN << 'EOF'
+          package com.novapdf.app;
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import android.webkit.WebSettings;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  WebView webView = getBridge().getWebView();
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
+                  settings.setMediaPlaybackRequiresUserGesture(false);
+                  settings.setJavaScriptCanOpenWindowsAutomatically(true);
+              }
+          }
+          EOF
 
       - name: Generate app icons
         run: |
