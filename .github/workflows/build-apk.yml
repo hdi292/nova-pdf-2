@@ -41,6 +41,13 @@ jobs:
       - name: Copy google-services.json
         run: cp google-services.json android/app/google-services.json
 
+      - name: Generate app icons
+        run: |
+          npm install @capacitor/assets --save-dev --legacy-peer-deps
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx capacitor-assets generate --android
+
       - name: Sync Capacitor
         run: npx cap sync android
 
