@@ -11,22 +11,33 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - run: npm install
-      - run: npm run build
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
 
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android
-      - run: npx cap init "Nova PDF" "com.novapdf.app" --web-dir=dist
-      - run: npx cap add android
-      - run: npx cap sync android
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor
+        run: npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+
+      - name: Init Capacitor
+        run: npx cap init "Nova PDF" "com.novapdf.app" --web-dir=dist
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
 
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - run: |
+      - name: Build APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
